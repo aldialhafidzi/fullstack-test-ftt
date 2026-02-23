@@ -1,0 +1,27 @@
+services:
+  backend:
+    environment:
+      NODE_ENV: development
+    command: sh -c "npx prisma migrate dev && npx prisma db seed && npm run start:dev"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+  worker:
+    command: npx ts-node src/worker.ts
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+  ai:
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./ai-service:/app
+
+  frontend:
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3010
+    command: npm run dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
