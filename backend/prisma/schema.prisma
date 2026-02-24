@@ -37,7 +37,7 @@ model Sentiment {
   id        String   @id @default(uuid())
 
   leadId    String   @unique
-  lead      Lead     @relation(fields: [leadId], references: [id])
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
 
   sentiment String
   createdAt DateTime @default(now())
